@@ -7,6 +7,7 @@ struct BWConnectionApp: App {
             ContentView()
                 .frame(minWidth: Layout.minWidth, minHeight: Layout.minHeight)
                 .background(Theme.surface)
+                .ignoresSafeArea(.container, edges: .top)
         }
         .defaultSize(width: Layout.minWidth, height: Layout.minHeight)
         .windowResizability(.contentMinSize)

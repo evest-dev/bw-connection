@@ -7,6 +7,9 @@ enum Layout {
 
     static let sidebarWidth: CGFloat = 256
     static let titleBarHeight: CGFloat = 44
+    static let titleBarPadding: CGFloat = 16
+    static let titleBarTracking: CGFloat = 1.68
+    static let statusDotSize: CGFloat = 6
     static let contentPadding: CGFloat = 24
     static let contentGap: CGFloat = 24
     static let cardGap: CGFloat = 16

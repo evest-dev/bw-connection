@@ -22,6 +22,8 @@ extension Font {
     static let controlLabel = Font.system(size: 10.5, weight: .bold)
     /// Etiqueta de sensibilidad: mayúsculas.
     static let sensitivityLabel = Font.system(size: 11.5, weight: .semibold)
+    /// Nombre de la app en la barra de título, en mayúsculas.
+    static let titleBar = Font.system(size: 12, weight: .medium)
     /// Cifras y textos cortos en monoespaciada.
     static let mono = Font.system(size: 10, weight: .semibold, design: .monospaced)
 }
