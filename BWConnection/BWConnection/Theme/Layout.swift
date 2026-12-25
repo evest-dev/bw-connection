@@ -6,6 +6,19 @@ enum Layout {
     static let minHeight: CGFloat = 780
 
     static let sidebarWidth: CGFloat = 256
+    static let sidebarPadding: CGFloat = 16
+    static let sidebarGroupGap: CGFloat = 24
+    static let sidebarGroupSpacing: CGFloat = 8
+    static let sidebarRowPadding: CGFloat = 12
+    static let sidebarRowSpacing: CGFloat = 12
+    static let sidebarRowVertical: CGFloat = 10
+    static let sidebarRowGap: CGFloat = 2
+    static let sidebarRowRadius: CGFloat = 8
+    static let sidebarIconSize: CGFloat = 18
+    static let sidebarIconFrame: CGFloat = 20
+    static let sidebarChevronSize: CGFloat = 16
+    /// 11 pt con 0,14 em en el diseño.
+    static let sectionLabelTracking: CGFloat = 1.54
     static let titleBarHeight: CGFloat = 44
     static let titleBarPadding: CGFloat = 16
     static let titleBarTracking: CGFloat = 1.68
