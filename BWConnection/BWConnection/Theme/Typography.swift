@@ -1,0 +1,27 @@
+import SwiftUI
+
+/// Tamaños y pesos de texto del diseño. Todos con la fuente del sistema.
+extension Font {
+    /// Etiqueta de sección: mayúsculas, 11 pt, seminegrita.
+    static let sectionLabel = Font.system(size: 11, weight: .semibold)
+    /// Título de producto.
+    static let productTitle = Font.system(size: 16, weight: .semibold)
+    /// Título de fila.
+    static let rowTitle = Font.system(size: 15.5, weight: .medium)
+    /// Texto descriptivo.
+    static let body = Font.system(size: 12.5)
+    /// Texto secundario de una fila.
+    static let rowDetail = Font.system(size: 12.5)
+    /// Etiqueta de botón.
+    static let buttonLabel = Font.system(size: 13.5, weight: .medium)
+    /// Navegación principal.
+    static let navMain = Font.system(size: 13, weight: .medium)
+    /// Navegación secundaria.
+    static let navDetail = Font.system(size: 11)
+    /// Etiqueta de control ambiental: mayúsculas.
+    static let controlLabel = Font.system(size: 10.5, weight: .bold)
+    /// Etiqueta de sensibilidad: mayúsculas.
+    static let sensitivityLabel = Font.system(size: 11.5, weight: .semibold)
+    /// Cifras y textos cortos en monoespaciada.
+    static let mono = Font.system(size: 10, weight: .semibold, design: .monospaced)
+}
