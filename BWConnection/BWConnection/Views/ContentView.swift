@@ -36,6 +36,8 @@ struct ContentView: View {
 
                             VStack(spacing: Layout.cardGap) {
                                 PairedDevicesCard(state: device)
+                                QuickActionCard(state: device)
+                                    .zIndex(1)
                             }
                             .frame(maxWidth: .infinity, alignment: .top)
                         }

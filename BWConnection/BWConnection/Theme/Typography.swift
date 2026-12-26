@@ -24,6 +24,10 @@ extension Font {
     static let sensitivityLabel = Font.system(size: 11.5, weight: .semibold)
     /// Nombre de la app en la barra de título, en mayúsculas.
     static let titleBar = Font.system(size: 12, weight: .medium)
+    /// Párrafo de texto corrido (13,5 pt).
+    static let paragraph = Font.system(size: 13.5)
+    /// Valor de la acción rápida (15 pt).
+    static let quickActionValue = Font.system(size: 15)
     /// Nombre de un dispositivo en el listado de emparejados (13,5 pt, medium).
     static let pairedLabel = Font.system(size: 13.5, weight: .medium)
     /// Etiqueta de valor de la escala (11 pt).

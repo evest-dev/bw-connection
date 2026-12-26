@@ -46,6 +46,17 @@ enum Layout {
     static let cardRadius: CGFloat = 16
     static let borderWidth: CGFloat = 1
 
+    // Acción rápida
+    static let quickActionHPadding: CGFloat = 16
+    static let quickActionVPadding: CGFloat = 14
+    static let quickActionRadius: CGFloat = 12
+    static let quickActionChevronSize: CGFloat = 16
+    static let quickActionOptionHPadding: CGFloat = 16
+    static let quickActionOptionVPadding: CGFloat = 10
+    static let quickActionOptionGap: CGFloat = 4
+    static let quickActionListGap: CGFloat = 4
+    static let quickActionListRadius: CGFloat = 12
+
     // Listado de dispositivos emparejados
     static let pairedHPadding: CGFloat = 16
     static let pairedVPadding: CGFloat = 10
