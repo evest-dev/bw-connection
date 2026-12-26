@@ -36,6 +36,12 @@ enum Layout {
     static let deviceIllustrationFallback: CGFloat = 120
     static let contentGap: CGFloat = 24
     static let cardGap: CGFloat = 16
+    static let controlCircleSize: CGFloat = 56
+    static let controlIconSize: CGFloat = 26
+    static let controlOptionGap: CGFloat = 8
+    static let controlLabelGap: CGFloat = 10
+    /// 10,5 pt con 0,06 em en el diseño.
+    static let controlTracking: CGFloat = 0.63
     static let cardPadding: CGFloat = 20
     static let cardRadius: CGFloat = 16
     static let borderWidth: CGFloat = 1

@@ -25,8 +25,18 @@ struct ContentView: View {
                 switch selection {
                 case .device:
                     ScrollView {
-                        DeviceCardView(name: device.name ?? "", codec: "AAC", profile: device.profile)
-                            .padding(Layout.contentPadding)
+                        HStack(alignment: .top, spacing: Layout.cardGap) {
+                            VStack(spacing: Layout.cardGap) {
+                                DeviceCardView(
+                                    name: device.name ?? "", codec: "AAC", profile: device.profile)
+                                AmbientControlCard(state: device)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .top)
+
+                            VStack(spacing: Layout.cardGap) {}
+                                .frame(maxWidth: .infinity, alignment: .top)
+                        }
+                        .padding(Layout.contentPadding)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Theme.surfaceContent)
