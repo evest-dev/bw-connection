@@ -45,4 +45,14 @@ enum Layout {
     static let cardPadding: CGFloat = 20
     static let cardRadius: CGFloat = 16
     static let borderWidth: CGFloat = 1
+
+    // Escala de agudos y graves
+    static let toneCardSpacing: CGFloat = 20
+    static let toneRowSpacing: CGFloat = 8
+    static let gaugeHeight: CGFloat = 14
+    static let gaugeDotSize: CGFloat = 6
+    static let gaugeHPadding: CGFloat = 8
+    static let gaugeTopPadding: CGFloat = 12
+    static let gaugeBottomPadding: CGFloat = 2
+    static let gaugeLabelHPadding: CGFloat = 2
 }

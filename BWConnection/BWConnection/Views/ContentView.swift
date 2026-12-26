@@ -30,6 +30,7 @@ struct ContentView: View {
                                 DeviceCardView(
                                     name: device.name ?? "", codec: "AAC", profile: device.profile)
                                 AmbientControlCard(state: device)
+                                ToneControlCard(state: device)
                             }
                             .frame(maxWidth: .infinity, alignment: .top)
 
