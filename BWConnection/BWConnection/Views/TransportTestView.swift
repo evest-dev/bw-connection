@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Prueba temporal del transporte: arranca el enlace, se conecta y pide comandos.
 struct TransportTestView: View {
-    @State private var client = BWClient()
+    let client: BWClient
     @State private var reply = "—"
 
     var body: some View {
@@ -53,7 +53,6 @@ struct TransportTestView: View {
         .padding(Layout.contentPadding)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Theme.surfaceContent)
-        .task { client.start() }
     }
 
     private var stateTitle: String {

@@ -3,6 +3,8 @@ import SwiftUI
 struct ContentView: View {
     @State private var selection: AppSection = .pair
 
+    let session: AppSession
+
     var body: some View {
         VStack(spacing: 0) {
             TitleBarView()
@@ -18,7 +20,7 @@ struct ContentView: View {
                 )
 
                 if selection == .diagnostics {
-                    TransportTestView()
+                    TransportTestView(client: session.client)
                 } else {
                     Text(sectionTitle)
                         .font(.rowTitle)
@@ -28,6 +30,7 @@ struct ContentView: View {
                 }
             }
         }
+        .task { session.device.start() }
     }
 
     private var sectionTitle: String {
