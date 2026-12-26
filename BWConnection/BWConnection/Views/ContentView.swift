@@ -5,6 +5,9 @@ struct ContentView: View {
 
     let session: AppSession
 
+    private var bluetooth: BluetoothService { session.client.bluetooth }
+    private var device: DeviceState { session.device }
+
     var body: some View {
         VStack(spacing: 0) {
             TitleBarView()
@@ -13,9 +16,9 @@ struct ContentView: View {
             HStack(spacing: 0) {
                 SidebarView(
                     selection: $selection,
-                    isConnected: false,
-                    deviceName: "",
-                    battery: nil,
+                    isConnected: bluetooth.isReady,
+                    deviceName: device.name ?? "",
+                    battery: device.battery.map(String.init),
                     version: version
                 )
 
@@ -31,6 +34,13 @@ struct ContentView: View {
             }
         }
         .task { session.device.start() }
+        .task(id: bluetooth.state) {
+            guard bluetooth.isReady, !device.hasLoaded else { return }
+            await device.refresh()
+        }
+        .onChange(of: bluetooth.state) { _, state in
+            if state != .ready { device.connectionLost() }
+        }
     }
 
     private var sectionTitle: String {
