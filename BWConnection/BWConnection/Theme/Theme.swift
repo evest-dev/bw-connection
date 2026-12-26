@@ -15,6 +15,7 @@ enum Theme {
     static let navActive = Color("navActive")
     static let inputBackground = Color("inputBackground")
     static let pillBorder = Color("pillBorder")
+    static let checkBackground = Color("checkBackground")
     static let skeleton = Color("skeleton")
 
     // Acento

@@ -34,8 +34,10 @@ struct ContentView: View {
                             }
                             .frame(maxWidth: .infinity, alignment: .top)
 
-                            VStack(spacing: Layout.cardGap) {}
-                                .frame(maxWidth: .infinity, alignment: .top)
+                            VStack(spacing: Layout.cardGap) {
+                                PairedDevicesCard(state: device)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .top)
                         }
                         .padding(Layout.contentPadding)
                     }

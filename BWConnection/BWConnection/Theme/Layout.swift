@@ -46,6 +46,17 @@ enum Layout {
     static let cardRadius: CGFloat = 16
     static let borderWidth: CGFloat = 1
 
+    // Listado de dispositivos emparejados
+    static let pairedHPadding: CGFloat = 16
+    static let pairedVPadding: CGFloat = 10
+    static let pairedRadius: CGFloat = 12
+    static let pairedSpacing: CGFloat = 10
+    static let pairedGap: CGFloat = 8
+    static let pairedNameMaxWidth: CGFloat = 150
+    static let pairedCheckSize: CGFloat = 16
+    static let pairedInactiveCircle: CGFloat = 14
+    static let pairedChevronSize: CGFloat = 14
+
     // Escala de agudos y graves
     static let toneCardSpacing: CGFloat = 20
     static let toneRowSpacing: CGFloat = 8
