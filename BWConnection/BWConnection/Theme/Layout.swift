@@ -24,6 +24,16 @@ enum Layout {
     static let titleBarTracking: CGFloat = 1.68
     static let statusDotSize: CGFloat = 6
     static let contentPadding: CGFloat = 24
+    static let badgeDotSize: CGFloat = 8
+    static let badgeHPadding: CGFloat = 12
+    static let badgeVPadding: CGFloat = 4
+    /// 10 pt con 0,14 em en el diseño.
+    static let badgeTracking: CGFloat = 1.4
+    /// 10 pt con 0,16 em en el diseño.
+    static let brandTracking: CGFloat = 1.6
+    static let deviceIllustrationWidth: CGFloat = 96
+    static let deviceIllustrationHeight: CGFloat = 146
+    static let deviceIllustrationFallback: CGFloat = 120
     static let contentGap: CGFloat = 24
     static let cardGap: CGFloat = 16
     static let cardPadding: CGFloat = 20

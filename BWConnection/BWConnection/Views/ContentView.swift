@@ -22,9 +22,17 @@ struct ContentView: View {
                     version: version
                 )
 
-                if selection == .diagnostics {
+                switch selection {
+                case .device:
+                    ScrollView {
+                        DeviceCardView(name: device.name ?? "", codec: "AAC", profile: device.profile)
+                            .padding(Layout.contentPadding)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Theme.surfaceContent)
+                case .diagnostics:
                     TransportTestView(client: session.client)
-                } else {
+                default:
                     Text(sectionTitle)
                         .font(.rowTitle)
                         .foregroundStyle(Theme.textSecondary)
