@@ -17,11 +17,15 @@ struct ContentView: View {
                     version: version
                 )
 
-                Text(sectionTitle)
-                    .font(.rowTitle)
-                    .foregroundStyle(Theme.textSecondary)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Theme.surfaceContent)
+                if selection == .diagnostics {
+                    TransportTestView()
+                } else {
+                    Text(sectionTitle)
+                        .font(.rowTitle)
+                        .foregroundStyle(Theme.textSecondary)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Theme.surfaceContent)
+                }
             }
         }
     }
