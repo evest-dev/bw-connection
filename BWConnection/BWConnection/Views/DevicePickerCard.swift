@@ -62,7 +62,7 @@ struct DevicePickerCard: View {
 
                 if let battery {
                     Text("Batería \(battery) %")
-                        .font(.batteryText)
+                        .font(.valueText)
                         .foregroundStyle(Theme.textSection)
                 }
             }

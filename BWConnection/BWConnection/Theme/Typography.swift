@@ -34,8 +34,10 @@ extension Font {
     static let actionTitle = Font.system(size: 14, weight: .medium)
     /// Texto de un campo de escritura (14 pt).
     static let fieldText = Font.system(size: 14)
-    /// Batería en la tarjeta de conexión (11 pt, monoespaciada).
-    static let batteryText = Font.system(size: 11, design: .monospaced)
+    /// Valor corto en monoespaciada (11 pt): batería y porcentaje.
+    static let valueText = Font.system(size: 11, design: .monospaced)
+    /// Etiqueta pequeña de monoespaciada (9,5 pt): «Bluetooth».
+    static let tag = Font.system(size: 9.5, design: .monospaced)
     /// Botón de un modal (13 pt, medium).
     static let sheetButton = Font.system(size: 13, weight: .medium)
     /// Valor monoespaciado de una ficha (12,5 pt).
