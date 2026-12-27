@@ -19,7 +19,15 @@ struct StatusPanel: View {
 
     private var device: DeviceState { session.device }
     private var audio: AudioService { session.audio }
-    private var isReady: Bool { session.client.bluetooth.isReady }
+    /// El Mac tiene algún auricular Bluetooth como salida de audio.
+    private var audioLinked: Bool {
+        audio.outputs.contains(where: \.isBluetooth)
+    }
+
+    /// Enlace listo, auricular como salida de audio del Mac y datos cargados
+    private var isReady: Bool {
+        session.client.bluetooth.isReady && audioLinked && device.hasLoaded
+    }
 
     var body: some View {
         Group {
@@ -108,7 +116,7 @@ struct StatusPanel: View {
             PanelBadge(asset: "headphones")
 
             VStack(alignment: .leading, spacing: Layout.panelRowTextSpacing) {
-                Text(isReady ? (device.name ?? "Auricular") : "Sin auricular")
+                Text(title)
                     .font(.panelTitle)
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
@@ -129,9 +137,15 @@ struct StatusPanel: View {
         audio.outputs.first { $0.id == audio.defaultOutputID }
     }
 
+    /// Nombre del auricular o el estado mientras no hay datos.
+    private var title: String {
+        guard isReady else { return audioLinked ? "Auricular" : "Sin auricular" }
+        return device.name ?? "Auricular"
+    }
+
     /// Frase del estado del auricular.
     private var detail: String {
-        guard isReady else { return "Esperando la conexión" }
+        guard isReady else { return audioLinked ? "Conectando…" : "Esperando la conexión" }
         if let battery = device.battery {
             return device.isCharging == true
                 ? "Batería \(battery) % · cargando" : "Batería \(battery) %"
