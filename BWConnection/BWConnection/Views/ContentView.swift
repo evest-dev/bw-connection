@@ -53,6 +53,8 @@ struct ContentView: View {
                     }
                 case .help:
                     HelpView(profile: device.profile, isConnected: isConnected)
+                case .legal:
+                    LegalView()
                 case .diagnostics:
                     TransportTestView(client: session.client)
                 default:

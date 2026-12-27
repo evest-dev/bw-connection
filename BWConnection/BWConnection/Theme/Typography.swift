@@ -8,8 +8,12 @@ extension Font {
     static let pageTitle = Font.system(size: 24, weight: .semibold)
     /// Entradilla de una página (14 pt).
     static let pageSubtitle = Font.system(size: 14)
+    /// Texto de una licencia: monoespaciada de 12 pt.
+    static let licenseText = Font.system(size: 12, design: .monospaced)
     /// Párrafo de una página (13 pt).
     static let pageText = Font.system(size: 13)
+    /// Título de una pantalla interior (17 pt, seminegrita).
+    static let pageHeader = Font.system(size: 17, weight: .semibold)
     /// Título de la tarjeta de producto en Ayuda (20 pt, seminegrita).
     static let helpCardTitle = Font.system(size: 20, weight: .semibold)
     /// Título de producto.
