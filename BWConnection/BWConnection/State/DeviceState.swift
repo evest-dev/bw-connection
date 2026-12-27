@@ -47,8 +47,25 @@ final class DeviceState {
         client.connect(device)
     }
 
-    /// El enlace se cerró: la próxima conexión vuelve a leer los datos.
+    /// El enlace bt se desconectó: se borran los datos anteriores, y vuelve a leer conexión existente.
     func connectionLost() {
+        name = nil
+        battery = nil
+        isCharging = nil
+        ambientMode = nil
+        treble = nil
+        bass = nil
+        wearSensor = nil
+        wearSensitivity = nil
+        standbyMinutes = nil
+        quickAction = nil
+        equalizerBands = nil
+        softwareVersion = nil
+        componentVersion = nil
+        serialNumber = nil
+        macAddress = nil
+        writeError = nil
+        pairedDevices = []
         hasLoaded = false
     }
 
@@ -116,8 +133,7 @@ final class DeviceState {
         _ = await client.exchange(Commands.name)
     }
 
-    /// Envía un valor, comprueba que el auricular lo acepta y lo relee. Lo que se
-    /// muestra sale de la relectura, no de lo enviado.
+    /// Envía un valor, comprueba que el auricular lo acepta y lo relee.
     private func write(_ set: BWRPCCommand, payload: MessagePack.Value, readBack: BWRPCCommand)
         async
     {

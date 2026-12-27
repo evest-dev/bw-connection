@@ -44,29 +44,13 @@ struct ContentView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     .background(Theme.surfaceContent)
                 case .device:
-                    ScrollView {
-                        HStack(alignment: .top, spacing: Layout.cardGap) {
-                            VStack(spacing: Layout.cardGap) {
-                                DeviceCardView(
-                                    name: device.name ?? "", codec: "AAC", profile: device.profile)
-                                AmbientControlCard(state: device)
-                                ToneControlCard(state: device)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .top)
-
-                            VStack(spacing: Layout.cardGap) {
-                                PairedDevicesCard(state: device)
-                                QuickActionCard(state: device)
-                                    .zIndex(1)
-                                SensorsCard(state: device)
-                                ActionsCard(state: device)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .top)
-                        }
-                        .padding(Layout.contentPadding)
+                    if device.hasLoaded {
+                        cards
+                    } else {
+                        DeviceSkeletonView()
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(Theme.surfaceContent)
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Theme.surfaceContent)
                 case .diagnostics:
                     TransportTestView(client: session.client)
                 default:
@@ -101,6 +85,32 @@ struct ContentView: View {
         .onChange(of: bluetooth.state) { _, state in
             if state != .ready { device.connectionLost() }
         }
+    }
+
+    private var cards: some View {
+        ScrollView {
+            HStack(alignment: .top, spacing: Layout.cardGap) {
+                VStack(spacing: Layout.cardGap) {
+                    DeviceCardView(
+                        name: device.name ?? "", codec: "AAC", profile: device.profile)
+                    AmbientControlCard(state: device)
+                    ToneControlCard(state: device)
+                }
+                .frame(maxWidth: .infinity, alignment: .top)
+
+                VStack(spacing: Layout.cardGap) {
+                    PairedDevicesCard(state: device)
+                    QuickActionCard(state: device)
+                        .zIndex(1)
+                    SensorsCard(state: device)
+                    ActionsCard(state: device)
+                }
+                .frame(maxWidth: .infinity, alignment: .top)
+            }
+            .padding(Layout.contentPadding)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.surfaceContent)
     }
 
     private var sectionTitle: String {
