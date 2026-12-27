@@ -21,7 +21,7 @@ struct PanelBadge: View {
             .resizable()
             .scaledToFit()
             .frame(width: Layout.panelBadgeIconSize, height: Layout.panelBadgeIconSize)
-            .foregroundStyle(Theme.accent)
+            .foregroundStyle(Theme.textPrimary)
             .frame(width: Layout.panelBadgeSize, height: Layout.panelBadgeSize)
             .background(Theme.panelControl, in: Circle())
     }

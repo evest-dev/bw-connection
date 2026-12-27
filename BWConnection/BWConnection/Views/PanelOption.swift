@@ -30,7 +30,7 @@ struct PanelOption: View {
                         .frame(
                             width: Layout.panelOptionIconSize, height: Layout.panelOptionIconSize
                         )
-                        .foregroundStyle(active ? Theme.accent : Theme.textSecondary)
+                        .foregroundStyle(active ? Theme.textPrimary : Theme.textSecondary)
                 }
 
                 Text(title)
@@ -43,7 +43,7 @@ struct PanelOption: View {
                 if active {
                     Image(systemName: "checkmark")
                         .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(Theme.accent)
+                        .foregroundStyle(Theme.textPrimary)
                 }
             }
             .padding(.horizontal, Layout.panelOptionHPadding)
