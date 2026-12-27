@@ -26,6 +26,7 @@ final class BluetoothService: NSObject {
 
     private(set) var state: State = .idle
     private(set) var devices: [Device] = []
+    private(set) var serviceUUIDs: [String] = []
 
     /// Se llama con cada trama que llega del auricular.
     var onFrame: ((Data) -> Void)?
@@ -273,6 +274,8 @@ extension BluetoothService: CBPeripheralDelegate {
             state = .failed(error?.localizedDescription ?? "Error al descubrir servicios")
             return
         }
+
+        serviceUUIDs = (peripheral.services ?? []).map { $0.uuid.uuidString.lowercased() }
 
         for service in peripheral.services ?? [] {
             peripheral.discoverCharacteristics(nil, for: service)
