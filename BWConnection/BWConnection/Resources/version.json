@@ -59,8 +59,8 @@
     "items": [
       {
         "icon": "speaker.wave.2",
-        "title": "Salida y volumen",
-        "detail": "Salida de audio del Mac y su volumen, siempre sincronizados con el sistema."
+        "title": "Salida de audio",
+        "detail": "La salida de audio del Mac se elige desde el panel de la barra de menús."
       }
     ]
   },
@@ -70,7 +70,7 @@
       {
         "icon": "terminal",
         "title": "Comandos",
-        "detail": "Cada comando del auricular con su respuesta y lo que tarda; la lista se llena al conectarse."
+        "detail": "Cada comando del auricular con su respuesta y lo que tarda; se leen al pulsar el botón de leer."
       }
     ]
   }
