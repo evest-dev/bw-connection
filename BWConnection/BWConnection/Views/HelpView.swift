@@ -44,22 +44,15 @@ struct HelpView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Layout.pageSpacing) {
-                header
-                productCard
+        PageScroll {
+            header
+            productCard
 
-                if linkState != .unlinked {
-                    featuresSection
-                    supportSection
-                }
+            if linkState != .unlinked {
+                featuresSection
+                supportSection
             }
-            .padding(.horizontal, Layout.pageHPadding)
-            .padding(.vertical, Layout.pageVPadding)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.surfaceContent)
     }
 
     /// Lista de lo que hace cada parte de la aplicación.

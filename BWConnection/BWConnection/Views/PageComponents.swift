@@ -32,6 +32,7 @@ struct PageCard<Content: View>: View {
 
     var body: some View {
         VStack(spacing: 0) { content }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: Layout.pageRowRadius)
             )
@@ -39,5 +40,87 @@ struct PageCard<Content: View>: View {
                 RoundedRectangle(cornerRadius: Layout.pageRowRadius)
                     .strokeBorder(Theme.border, lineWidth: Layout.borderWidth)
             )
+    }
+}
+
+/// Página con scroll, márgenes fijos y fondo del contenido.
+struct PageScroll<Content: View>: View {
+    private let spacing: CGFloat
+    private let content: Content
+
+    init(spacing: CGFloat = Layout.pageSpacing, @ViewBuilder content: () -> Content) {
+        self.spacing = spacing
+        self.content = content()
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: spacing) {
+                content
+            }
+            .padding(.horizontal, Layout.pageHPadding)
+            .padding(.vertical, Layout.pageVPadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.surfaceContent)
+    }
+}
+
+/// Fila de una página: título a la izquierda y un icono a la derecha.
+struct PageRow: View {
+    private let title: String
+    private let icon: String
+    private let action: () -> Void
+
+    init(_ title: String, icon: String, action: @escaping () -> Void) {
+        self.title = title
+        self.icon = icon
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: Layout.pageRowSpacing) {
+                Text(title)
+                    .font(.paragraph)
+                    .foregroundStyle(Theme.textPrimary)
+
+                Spacer(minLength: 0)
+
+                Image(icon)
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: Layout.pageRowIconSize, height: Layout.pageRowIconSize)
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            .padding(.horizontal, Layout.pageRowHPadding)
+            .padding(.vertical, Layout.pageRowVPadding)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// Párrafo de una página dentro de una tarjeta, con ancho de lectura.
+struct PageText: View {
+    private let text: String
+
+    init(_ text: String) {
+        self.text = text
+    }
+
+    var body: some View {
+        PageCard {
+            Text(text)
+                .font(.pageText)
+                .foregroundStyle(Theme.textSecondary)
+                .lineSpacing(Layout.pageTextLineSpacing)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: Layout.pageTextWidth, alignment: .leading)
+                .padding(.horizontal, Layout.pageRowHPadding)
+                .padding(.vertical, Layout.pageRowVPadding)
+        }
     }
 }

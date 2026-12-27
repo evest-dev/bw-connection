@@ -65,6 +65,8 @@ enum Layout {
     static let pageRowSpacing: CGFloat = 12
     static let pageRowRadius: CGFloat = 12
     static let pageRowIconSize: CGFloat = 13
+    static let pageTextWidth: CGFloat = 720
+    static let pageTextLineSpacing: CGFloat = 3
 
     // Ayuda
     static let helpCardHeight: CGFloat = 187
