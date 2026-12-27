@@ -68,6 +68,10 @@ enum Layout {
     static let pageRowIconSize: CGFloat = 13
     static let pageTextWidth: CGFloat = 720
     static let pageTextLineSpacing: CGFloat = 3
+    static let pageIconBoxSize: CGFloat = 34
+    static let pageIconBoxRadius: CGFloat = 8
+    static let pageIconSize: CGFloat = 14
+    static let pageIconTitleSpacing: CGFloat = 4
     static let pageBackButtonSize: CGFloat = 36
     static let pageBackChevronSize: CGFloat = 14
 
@@ -82,9 +86,6 @@ enum Layout {
     static let featureRowHPadding: CGFloat = 16
     static let featureRowVPadding: CGFloat = 12
     static let featureRowSpacing: CGFloat = 4
-    static let supportIconSize: CGFloat = 14
-    static let supportIconBox: CGFloat = 34
-    static let supportIconRadius: CGFloat = 8
     static let supportExternalSize: CGFloat = 15
 
     // Audio del Mac

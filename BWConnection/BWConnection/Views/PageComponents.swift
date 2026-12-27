@@ -124,3 +124,44 @@ struct PageText: View {
         }
     }
 }
+
+/// Fila de una página con un icono en recuadro, título y explicación.
+struct PageIconRow: View {
+    private let icon: String
+    private let title: String
+    private let detail: String
+
+    init(icon: String, title: String, detail: String) {
+        self.icon = icon
+        self.title = title
+        self.detail = detail
+    }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Layout.pageRowSpacing) {
+            Image(systemName: icon)
+                .font(.system(size: Layout.pageIconSize))
+                .foregroundStyle(Theme.textSecondary)
+                .frame(width: Layout.pageIconBoxSize, height: Layout.pageIconBoxSize)
+                .background(
+                    Theme.inputBackground,
+                    in: RoundedRectangle(cornerRadius: Layout.pageIconBoxRadius)
+                )
+
+            VStack(alignment: .leading, spacing: Layout.pageIconTitleSpacing) {
+                Text(title)
+                    .font(.actionTitle)
+                    .foregroundStyle(Theme.textPrimary)
+
+                Text(detail)
+                    .font(.rowDetail)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, Layout.pageRowHPadding)
+        .padding(.vertical, Layout.pageRowVPadding)
+    }
+}
