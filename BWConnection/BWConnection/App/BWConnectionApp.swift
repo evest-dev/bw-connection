@@ -7,7 +7,7 @@ struct BWConnectionApp: App {
     @State private var session = AppSession()
 
     var body: some Scene {
-        WindowGroup("BW Connection", id: "main") {
+        Window("BW Connection", id: "main") {
             ContentView(session: session)
                 .task { delegate.session = session }
                 .frame(minWidth: Layout.minWidth, minHeight: Layout.minHeight)
