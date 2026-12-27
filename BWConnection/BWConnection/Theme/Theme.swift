@@ -18,6 +18,11 @@ enum Theme {
     static let checkBackground = Color("checkBackground")
     static let skeleton = Color("skeleton")
 
+    // Panel de la barra
+    static let panelCard = Color("panelCard")
+    static let panelBorder = Color("panelBorder")
+    static let panelControl = Color("panelControl")
+
     // Acento
     static let accent = Color("accent")
     static let accentNoiseCircle = Color("accentNoiseCircle")

@@ -58,6 +58,18 @@ extension Font {
     static let levelLabel = Font.system(size: 10, weight: .bold)
     /// Etiqueta de valor de la escala (11 pt).
     static let gaugeLabel = Font.system(size: 11)
+    /// Nombre del auricular en el panel de la barra (14 pt, seminegrita).
+    static let panelTitle = Font.system(size: 14, weight: .semibold)
+    /// Título de una fila del panel de la barra (13,5 pt, seminegrita).
+    static let panelRowTitle = Font.system(size: 13.5, weight: .semibold)
+    /// Texto secundario del panel de la barra (11,5 pt).
+    static let panelDetail = Font.system(size: 11.5)
+    /// Opción de una lista del panel (13 pt).
+    static let panelOption = Font.system(size: 13)
+    /// Título de un detalle del panel (13,5 pt, seminegrita).
+    static let panelDetailTitle = Font.system(size: 13.5, weight: .semibold)
+    /// Botón del pie del panel (12,5 pt, medium).
+    static let panelButton = Font.system(size: 12.5, weight: .medium)
     /// Cifras y textos cortos en monoespaciada.
     static let mono = Font.system(size: 10, weight: .semibold, design: .monospaced)
 }

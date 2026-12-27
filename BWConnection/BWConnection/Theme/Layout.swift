@@ -171,6 +171,30 @@ enum Layout {
     static let pairedInactiveCircle: CGFloat = 14
     static let pairedChevronSize: CGFloat = 14
 
+    // Panel de la barra de menús
+    static let panelWidth: CGFloat = 320
+    static let panelPadding: CGFloat = 14
+    static let panelSpacing: CGFloat = 10
+    static let panelCardPadding: CGFloat = 12
+    static let panelCardRadius: CGFloat = 18
+    static let panelRowSpacing: CGFloat = 12
+    static let panelRowTextSpacing: CGFloat = 2
+    static let panelBadgeSize: CGFloat = 42
+    static let panelBadgeIconSize: CGFloat = 20
+    static let panelChevronSize: CGFloat = 15
+    static let panelOptionHPadding: CGFloat = 10
+    static let panelOptionVPadding: CGFloat = 9
+    static let panelOptionRadius: CGFloat = 10
+    static let panelOptionSpacing: CGFloat = 10
+    static let panelOptionIconSize: CGFloat = 20
+    static let panelDetailSpacing: CGFloat = 10
+    static let panelDetailHeaderSpacing: CGFloat = 8
+    static let panelBackSize: CGFloat = 26
+    static let panelBackChevronSize: CGFloat = 12
+    static let panelFooterSpacing: CGFloat = 8
+    static let panelFooterHPadding: CGFloat = 16
+    static let panelFooterVPadding: CGFloat = 8
+
     // Escala de agudos y graves
     static let toneCardSpacing: CGFloat = 20
     static let toneRowSpacing: CGFloat = 8
