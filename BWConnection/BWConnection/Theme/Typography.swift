@@ -30,6 +30,8 @@ extension Font {
     static let quickActionValue = Font.system(size: 15)
     /// Nombre de un dispositivo en el listado de emparejados (13,5 pt, medium).
     static let pairedLabel = Font.system(size: 13.5, weight: .medium)
+    /// Nivel de sensibilidad: BAJO, NORMAL, ALTO.
+    static let levelLabel = Font.system(size: 10, weight: .bold)
     /// Etiqueta de valor de la escala (11 pt).
     static let gaugeLabel = Font.system(size: 11)
     /// Cifras y textos cortos en monoespaciada.

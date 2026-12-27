@@ -46,6 +46,21 @@ enum Layout {
     static let cardRadius: CGFloat = 16
     static let borderWidth: CGFloat = 1
 
+    // Sensores
+    static let sensorRowHPadding: CGFloat = 20
+    static let sensorRowVPadding: CGFloat = 10
+    static let sensorIconSize: CGFloat = 18
+    static let sensorCardVPadding: CGFloat = 12
+    static let sensorDividerHPadding: CGFloat = 20
+    static let sensorSectionTop: CGFloat = 16
+    static let sensitivityCircleSize: CGFloat = 56
+    static let sensitivityDotSize: CGFloat = 3
+    static let sensitivityGap: CGFloat = 8
+    static let sensitivityLabelGap: CGFloat = 8
+    static let sensitivityDotGap: CGFloat = 4
+    /// 10 pt con 0,06 em en el diseño.
+    static let levelTracking: CGFloat = 0.6
+
     // Acción rápida
     static let quickActionHPadding: CGFloat = 16
     static let quickActionVPadding: CGFloat = 14

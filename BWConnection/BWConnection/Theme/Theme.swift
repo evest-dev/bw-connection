@@ -23,6 +23,7 @@ enum Theme {
     static let accentNoiseCircle = Color("accentNoiseCircle")
     static let accentSensitivityCircle = Color("accentSensitivityCircle")
     static let controlInactive = Color("controlInactive")
+    static let sensitivityInactive = Color("sensitivityInactive")
 
     // Texto
     static let textPrimary = Color("textPrimary")
