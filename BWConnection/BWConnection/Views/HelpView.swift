@@ -30,13 +30,9 @@ struct HelpView: View {
                 header
                 productCard
 
-                Text("SOPORTE")
-                    .font(.sectionLabel)
-                    .tracking(Layout.sectionLabelTracking)
-                    .foregroundStyle(Theme.textSection.opacity(0.65))
-                    .padding(.top, Layout.pageGroupTop)
-
-                supportRow
+                PageGroup("SOPORTE") {
+                    supportRow
+                }
             }
             .padding(.horizontal, Layout.pageHPadding)
             .padding(.vertical, Layout.pageVPadding)

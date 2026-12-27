@@ -60,7 +60,6 @@ enum Layout {
     static let pageVPadding: CGFloat = 32
     static let pageSpacing: CGFloat = 24
     static let pageGroupSpacing: CGFloat = 10
-    static let pageGroupTop: CGFloat = 4
     static let pageRowHPadding: CGFloat = 16
     static let pageRowVPadding: CGFloat = 14
     static let pageRowSpacing: CGFloat = 12
