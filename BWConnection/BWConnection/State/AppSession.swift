@@ -7,11 +7,13 @@ final class AppSession {
     let client: BWClient
     let device: DeviceState
     let audio: AudioService
+    let diagnostics: DiagnosticsState
 
     init() {
         let client = BWClient()
         self.client = client
         device = DeviceState(client: client)
         audio = AudioService()
+        diagnostics = DiagnosticsState(client: client)
     }
 }

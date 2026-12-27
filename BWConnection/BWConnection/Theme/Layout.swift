@@ -102,6 +102,23 @@ enum Layout {
     static let audioPickerRadius: CGFloat = 12
     static let audioChevronSize: CGFloat = 14
 
+    // Diagnóstico
+    static let diagnosticsStatusVPadding: CGFloat = 10
+    static let diagnosticsStatusSpacing: CGFloat = 8
+    static let diagnosticsPaneSpacing: CGFloat = 12
+    static let diagnosticsColumnSpacing: CGFloat = 10
+    static let diagnosticsKeyWidth: CGFloat = 56
+    static let diagnosticsNameWidth: CGFloat = 190
+    static let diagnosticsRowHPadding: CGFloat = 6
+    static let diagnosticsRowVPadding: CGFloat = 5
+    static let diagnosticsRowRadius: CGFloat = 6
+    static let diagnosticsEventsWidth: CGFloat = 420
+    static let diagnosticsEventSpacing: CGFloat = 4
+    static let diagnosticsListGap: CGFloat = 6
+    static let diagnosticsDeviceHPadding: CGFloat = 12
+    static let diagnosticsDeviceVPadding: CGFloat = 12
+    static let diagnosticsDeviceRadius: CGFloat = 8
+
     // Renombrar producto y detalles del producto
     static let actionRowHPadding: CGFloat = 20
     static let actionRowVPadding: CGFloat = 14

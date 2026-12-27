@@ -58,7 +58,7 @@ struct ContentView: View {
                 case .version:
                     VersionView(version: version)
                 case .diagnostics:
-                    TransportTestView(client: session.client)
+                    DiagnosticsView(diagnostics: session.diagnostics)
                 default:
                     Text(sectionTitle)
                         .font(.rowTitle)
