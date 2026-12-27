@@ -132,7 +132,7 @@ struct DevicePickerCard: View {
     private var message: String {
         if !audioConnected {
             return audioAbsent
-                ? "El auricular no está emparejado en este Mac. Empareja en Bluetooth y aparecerá aquí."
+                ? "El auricular no está emparejado en este Mac. Empareja el dispositivo por Bluetooth y aparecerá aquí."
                 : "Conectando con el auricular…"
         }
 
