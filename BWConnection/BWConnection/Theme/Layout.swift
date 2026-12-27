@@ -74,6 +74,9 @@ enum Layout {
     static let helpIllustrationTrailing: CGFloat = 64
     static let helpIllustrationOffset: CGFloat = -8
     static let supportRowVPadding: CGFloat = 11
+    static let featureRowHPadding: CGFloat = 16
+    static let featureRowVPadding: CGFloat = 12
+    static let featureRowSpacing: CGFloat = 4
     static let supportIconSize: CGFloat = 14
     static let supportIconBox: CGFloat = 34
     static let supportIconRadius: CGFloat = 8

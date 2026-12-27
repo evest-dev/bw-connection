@@ -30,6 +30,8 @@ struct HelpView: View {
                 header
                 productCard
 
+                featuresSection
+
                 PageGroup("SOPORTE") {
                     supportRow
                 }
@@ -40,6 +42,37 @@ struct HelpView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.surfaceContent)
+    }
+
+    /// Lista de lo que hace cada parte de la aplicación.
+    private var featuresSection: some View {
+        PageGroup("LA APP") {
+            PageCard {
+                ForEach(Array(HelpFeatures.all.enumerated()), id: \.offset) { index, feature in
+                    if index > 0 {
+                        Divider().overlay(Theme.border)
+                    }
+                    featureRow(feature)
+                }
+            }
+        }
+    }
+
+    /// Fila de la lista de funciones: nombre y explicación.
+    private func featureRow(_ feature: HelpFeature) -> some View {
+        VStack(alignment: .leading, spacing: Layout.featureRowSpacing) {
+            Text(feature.title)
+                .font(.actionTitle)
+                .foregroundStyle(Theme.textPrimary)
+
+            Text(feature.detail)
+                .font(.rowDetail)
+                .foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Layout.featureRowHPadding)
+        .padding(.vertical, Layout.featureRowVPadding)
     }
 
     /// Título de la página y pregunta de entrada.
