@@ -90,17 +90,7 @@ enum Layout {
     static let supportExternalSize: CGFloat = 15
 
     // Audio del Mac
-    static let audioPickerHPadding: CGFloat = 16
-    static let audioPickerVPadding: CGFloat = 12
-    static let audioPickerGap: CGFloat = 8
     static let audioOptionVPadding: CGFloat = 8
-    static let audioOptionGap: CGFloat = 8
-    static let audioListGap: CGFloat = 4
-    static let audioSliderSpacing: CGFloat = 12
-    static let audioIconSize: CGFloat = 12
-    static let audioPercentWidth: CGFloat = 38
-    static let audioPickerRadius: CGFloat = 12
-    static let audioChevronSize: CGFloat = 14
 
     // Diagnóstico
     static let diagnosticsStatusVPadding: CGFloat = 10
