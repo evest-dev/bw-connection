@@ -7,6 +7,12 @@ struct ContentView: View {
 
     private var bluetooth: BluetoothService { session.client.bluetooth }
     private var device: DeviceState { session.device }
+    private var audio: AudioService { session.audio }
+
+    /// Comprobar que el canal BLE está listo y que el auricular es salida de audio del Mac.
+    private var isConnected: Bool {
+        bluetooth.isReady && audio.outputs.contains(where: \.isBluetooth)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -16,7 +22,7 @@ struct ContentView: View {
             HStack(spacing: 0) {
                 SidebarView(
                     selection: $selection,
-                    isConnected: bluetooth.isReady,
+                    isConnected: isConnected,
                     deviceName: device.name ?? "",
                     battery: device.battery.map(String.init),
                     version: version
@@ -58,7 +64,14 @@ struct ContentView: View {
                 }
             }
         }
-        .task { session.device.start() }
+        .task {
+            session.device.start()
+            // Pasar al enlace si el Mac ya tiene una salida de audio Bluetooth.
+            bluetooth.audioRoutePresent = audio.outputs.contains(where: \.isBluetooth)
+        }
+        .onChange(of: audio.outputs) { _, outputs in
+            bluetooth.audioRoutePresent = outputs.contains(where: \.isBluetooth)
+        }
         .task(id: bluetooth.state) {
             guard bluetooth.isReady, !device.hasLoaded else { return }
             await device.refresh()

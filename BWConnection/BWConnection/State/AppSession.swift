@@ -1,15 +1,17 @@
 import Foundation
 import Observation
 
-/// Servicios que viven lo que dura la aplicación, no lo que dura una ventana.
+/// Mantener los servicios creados una vez para toda la aplicación, no solo para una ventana.
 @Observable
 final class AppSession {
     let client: BWClient
     let device: DeviceState
+    let audio: AudioService
 
     init() {
         let client = BWClient()
         self.client = client
         device = DeviceState(client: client)
+        audio = AudioService()
     }
 }
