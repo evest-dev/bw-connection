@@ -21,7 +21,7 @@ struct BWConnectionApp: App {
         MenuBarExtra {
             StatusPanel(session: session, onQuit: { AppDelegate.shared?.quitForReal() })
         } label: {
-            Image("headphones")
+            Image("menubar-icon")
         }
         .menuBarExtraStyle(.window)
     }
