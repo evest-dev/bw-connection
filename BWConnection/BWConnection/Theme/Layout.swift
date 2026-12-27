@@ -72,6 +72,7 @@ enum Layout {
     static let pageIconBoxRadius: CGFloat = 8
     static let pageIconSize: CGFloat = 14
     static let pageIconTitleSpacing: CGFloat = 4
+    static let versionGap: CGFloat = 10
     static let pageBackButtonSize: CGFloat = 36
     static let pageBackChevronSize: CGFloat = 14
 

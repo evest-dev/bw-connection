@@ -1,0 +1,77 @@
+[
+  {
+    "title": "CONEXIÓN",
+    "items": [
+      {
+        "icon": "link",
+        "title": "Emparejar",
+        "detail": "La aplicación busca el auricular por su nombre y se conecta en cuanto aparece. Al abrir la app, también se conecta si el Mac ya lo tiene como salida de audio."
+      },
+      {
+        "icon": "antenna.radiowaves.left.and.right",
+        "title": "Sesión viva",
+        "detail": "La conexión y los datos se mantienen mientras la aplicación esté abierta, aunque cierres la ventana."
+      }
+    ]
+  },
+  {
+    "title": "AURICULAR",
+    "items": [
+      {
+        "icon": "battery.75",
+        "title": "Batería y carga",
+        "detail": "Muestra el porcentaje de batería y si está cargando, leídos del auricular al conectarse."
+      },
+      {
+        "icon": "waveform",
+        "title": "Control ambiental",
+        "detail": "Cancelación de ruido, ambiente o desactivado. Se muestra el modo que el auricular confirma después de cada cambio."
+      },
+      {
+        "icon": "slider.horizontal.3",
+        "title": "Agudos y graves",
+        "detail": "Se ajustan de medio decibelio en medio decibelio, y se vuelven a leer después de cada cambio."
+      },
+      {
+        "icon": "list.bullet",
+        "title": "Dispositivos emparejados",
+        "detail": "Lista de equipos recordados por el auricular, con el que está en uso primero."
+      },
+      {
+        "icon": "hand.tap",
+        "title": "Acción rápida",
+        "detail": "Lo que hace el botón Quick Action del auricular; se activa o desactiva desde su tarjeta."
+      },
+      {
+        "icon": "timer",
+        "title": "Sensores",
+        "detail": "Sensor de colocación, con su nivel de sensibilidad, y tiempo de espera automático."
+      },
+      {
+        "icon": "pencil",
+        "title": "Renombrar y detalles",
+        "detail": "Cambiar el nombre del auricular y ver sus versiones, número de serie y dirección."
+      }
+    ]
+  },
+  {
+    "title": "AUDIO DEL MAC",
+    "items": [
+      {
+        "icon": "speaker.wave.2",
+        "title": "Salida y volumen",
+        "detail": "Salida de audio del Mac y su volumen, siempre sincronizados con el sistema."
+      }
+    ]
+  },
+  {
+    "title": "DIAGNÓSTICO",
+    "items": [
+      {
+        "icon": "terminal",
+        "title": "Comandos",
+        "detail": "Cada comando del auricular con su respuesta y lo que tarda; la lista se llena al conectarse."
+      }
+    ]
+  }
+]
