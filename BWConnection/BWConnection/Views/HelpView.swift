@@ -4,24 +4,43 @@ import SwiftUI
 /// Ayuda: la ficha del producto y el enlace a soporte.
 struct HelpView: View {
     let profile: DeviceProfile
-    /// Nombre local del auricular; vacío mientras no se conoce.
-    let name: String
+    /// El auricular está enlazado y es salida de audio del Mac.
+    let isConnected: Bool
 
-    /// Nombre reconocido por la tabla de modelos.
-    private var isRecognized: Bool { profile.id != DeviceProfiles.fallback.id }
+    /// Situación del auricular para la ficha de producto.
+    private enum LinkState {
+        /// Sin enlazar con el Mac.
+        case unlinked
+        /// Enlazado, con un modelo que no está en la tabla.
+        case unknownModel
+        /// Enlazado y con un modelo conocido.
+        case recognized
+    }
 
-    /// El auricular ya dijo cómo se llama.
-    private var isLinked: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty }
+    private var linkState: LinkState {
+        guard isConnected else { return .unlinked }
+        return profile.id == DeviceProfiles.fallback.id ? .unknownModel : .recognized
+    }
 
-    /// Ilustración del modelo o el icono genérico cuando no se reconoce.
-    private var illustration: String { profile.illustration ?? "headphones" }
+    /// Título de la ficha: el modelo o el nombre genérico.
+    private var cardTitle: String {
+        linkState == .recognized ? profile.name : "Auricular"
+    }
 
-    /// Frase de la ficha según lo que se sepa del auricular.
+    /// Frase de la ficha según el estado del enlace.
     private var productDescription: String {
-        if isRecognized { return "Todo lo que necesita saber sobre su nuevo producto." }
-        return isLinked
-            ? "No se reconoce el modelo de este auricular."
-            : "Vincula el auricular para ver su ficha."
+        switch linkState {
+        case .recognized: "Todo lo que necesita saber sobre su nuevo producto."
+        case .unknownModel: "No se reconoce el modelo de este auricular."
+        case .unlinked: "Vincula el auricular para ver más información."
+        }
+    }
+
+    /// Ilustración del modelo o la silueta cuando no se reconoce.
+    private var illustration: String {
+        linkState == .recognized
+            ? (profile.illustration ?? "headphones-generic")
+            : "headphones-generic"
     }
 
     var body: some View {
@@ -30,10 +49,9 @@ struct HelpView: View {
                 header
                 productCard
 
-                featuresSection
-
-                PageGroup("SOPORTE") {
-                    supportRow
+                if linkState != .unlinked {
+                    featuresSection
+                    supportSection
                 }
             }
             .padding(.horizontal, Layout.pageHPadding)
@@ -58,6 +76,26 @@ struct HelpView: View {
         }
     }
 
+    /// Enlace a la página de soporte del fabricante.
+    private var supportSection: some View {
+        PageGroup("SOPORTE") {
+            supportRow
+        }
+    }
+
+    /// Título de la página y pregunta de entrada.
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Ayuda")
+                .font(.pageTitle)
+                .foregroundStyle(Theme.textPrimary)
+
+            Text("¿En qué podemos ayudarle?")
+                .font(.pageSubtitle)
+                .foregroundStyle(Theme.textSecondary)
+        }
+    }
+
     /// Fila de la lista de funciones: nombre y explicación.
     private func featureRow(_ feature: HelpFeature) -> some View {
         VStack(alignment: .leading, spacing: Layout.featureRowSpacing) {
@@ -75,23 +113,10 @@ struct HelpView: View {
         .padding(.vertical, Layout.featureRowVPadding)
     }
 
-    /// Título de la página y pregunta de entrada.
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Ayuda")
-                .font(.pageTitle)
-                .foregroundStyle(Theme.textPrimary)
-
-            Text("¿En qué podemos ayudarle?")
-                .font(.pageSubtitle)
-                .foregroundStyle(Theme.textSecondary)
-        }
-    }
-
     /// Ficha del modelo conectado con su ilustración.
     private var productCard: some View {
         VStack(alignment: .leading, spacing: Layout.helpCardTextSpacing) {
-            Text(isRecognized ? profile.name : "Auricular")
+            Text(cardTitle)
                 .font(.helpCardTitle)
                 .foregroundStyle(Theme.textPrimary)
 
@@ -113,7 +138,7 @@ struct HelpView: View {
         // Anclada arriba para que sobresalga del borde superior de la tarjeta.
         .overlay(alignment: .topTrailing) {
             Image(illustration)
-                .renderingMode(isRecognized ? .original : .template)
+                .renderingMode(linkState == .recognized ? .original : .template)
                 .resizable()
                 .scaledToFit()
                 .frame(height: Layout.helpIllustrationHeight)

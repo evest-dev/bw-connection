@@ -52,7 +52,7 @@ struct ContentView: View {
                             .background(Theme.surfaceContent)
                     }
                 case .help:
-                    HelpView(profile: device.profile, name: device.name ?? "")
+                    HelpView(profile: device.profile, isConnected: isConnected)
                 case .diagnostics:
                     TransportTestView(client: session.client)
                 default:
