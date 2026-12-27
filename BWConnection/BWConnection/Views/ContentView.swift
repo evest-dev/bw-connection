@@ -29,6 +29,20 @@ struct ContentView: View {
                 )
 
                 switch selection {
+                case .pair:
+                    VStack {
+                        DevicePickerCard(
+                            bluetooth: bluetooth,
+                            audio: audio,
+                            deviceName: device.name ?? "",
+                            battery: device.battery.map(String.init),
+                            onOpenDevice: { selection = .device }
+                        )
+                        Spacer()
+                    }
+                    .padding(Layout.contentPadding)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .background(Theme.surfaceContent)
                 case .device:
                     ScrollView {
                         HStack(alignment: .top, spacing: Layout.cardGap) {
@@ -71,6 +85,14 @@ struct ContentView: View {
         }
         .onChange(of: audio.outputs) { _, outputs in
             bluetooth.audioRoutePresent = outputs.contains(where: \.isBluetooth)
+        }
+        .onChange(of: isConnected) { _, connected in
+            // Al conectar, entrar en el auricular; al perderlo, volver a Emparejar.
+            if connected {
+                selection = .device
+            } else if selection == .device {
+                selection = .pair
+            }
         }
         .task(id: bluetooth.state) {
             guard bluetooth.isReady, !device.hasLoaded else { return }

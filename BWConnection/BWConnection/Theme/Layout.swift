@@ -46,6 +46,15 @@ enum Layout {
     static let cardRadius: CGFloat = 16
     static let borderWidth: CGFloat = 1
 
+    // Tarjeta de conexión
+    static let pickerButtonHPadding: CGFloat = 16
+    static let pickerButtonVPadding: CGFloat = 10
+    static let pickerButtonRadius: CGFloat = 10
+    static let pickerButtonGap: CGFloat = 10
+    static let pickerDotSize: CGFloat = 8
+    static let pickerRowGap: CGFloat = 8
+    static let pickerMessageGap: CGFloat = 10
+
     // Renombrar producto y detalles del producto
     static let actionRowHPadding: CGFloat = 20
     static let actionRowVPadding: CGFloat = 14
