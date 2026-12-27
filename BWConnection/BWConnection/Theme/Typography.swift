@@ -30,6 +30,14 @@ extension Font {
     static let quickActionValue = Font.system(size: 15)
     /// Nombre de un dispositivo en el listado de emparejados (13,5 pt, medium).
     static let pairedLabel = Font.system(size: 13.5, weight: .medium)
+    /// Título de una fila de acción (14 pt, medium).
+    static let actionTitle = Font.system(size: 14, weight: .medium)
+    /// Texto de un campo de escritura (14 pt).
+    static let fieldText = Font.system(size: 14)
+    /// Botón de un modal (13 pt, medium).
+    static let sheetButton = Font.system(size: 13, weight: .medium)
+    /// Valor monoespaciado de una ficha (12,5 pt).
+    static let detailValue = Font.system(size: 12.5, design: .monospaced)
     /// Nivel de sensibilidad: BAJO, NORMAL, ALTO.
     static let levelLabel = Font.system(size: 10, weight: .bold)
     /// Etiqueta de valor de la escala (11 pt).

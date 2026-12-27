@@ -39,6 +39,7 @@ struct ContentView: View {
                                 QuickActionCard(state: device)
                                     .zIndex(1)
                                 SensorsCard(state: device)
+                                ActionsCard(state: device)
                             }
                             .frame(maxWidth: .infinity, alignment: .top)
                         }

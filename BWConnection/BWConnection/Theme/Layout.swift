@@ -46,6 +46,21 @@ enum Layout {
     static let cardRadius: CGFloat = 16
     static let borderWidth: CGFloat = 1
 
+    // Renombrar producto y detalles del producto
+    static let actionRowHPadding: CGFloat = 20
+    static let actionRowVPadding: CGFloat = 14
+    static let actionIconSize: CGFloat = 18
+    static let actionChevronSize: CGFloat = 13
+    static let actionCardVPadding: CGFloat = 4
+    static let sheetPadding: CGFloat = 24
+    static let renameSheetWidth: CGFloat = 380
+    static let detailsSheetWidth: CGFloat = 460
+    static let fieldHPadding: CGFloat = 12
+    static let fieldVPadding: CGFloat = 10
+    static let fieldRadius: CGFloat = 10
+    static let detailLabelWidth: CGFloat = 130
+    static let detailRowVPadding: CGFloat = 8
+
     // Sensores
     static let sensorRowHPadding: CGFloat = 20
     static let sensorRowVPadding: CGFloat = 10
