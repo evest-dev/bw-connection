@@ -1,33 +1,41 @@
 [
   {
+    "icon": "link",
     "title": "Vincular",
     "detail": "Enciende el auricular y elígelo en Emparejar. La app lo busca sola cuando el Mac lo tiene como salida de audio."
   },
   {
+    "icon": "waveform",
     "title": "Control ambiental",
     "detail": "Cancelación de ruido, ambiente o desactivado, con el valor que confirma el auricular."
   },
   {
+    "icon": "slider.horizontal.3",
     "title": "Agudos y graves",
     "detail": "Se ajustan de medio decibelio en medio decibelio y se releen tras cada cambio."
   },
   {
+    "icon": "timer",
     "title": "Sensores",
     "detail": "Interruptor del sensor de colocación, nivel de sensibilidad y tiempo de espera automático."
   },
   {
+    "icon": "hand.tap",
     "title": "Acción rápida",
     "detail": "Qué hace el botón Quick Action del auricular."
   },
   {
+    "icon": "list.bullet",
     "title": "Emparejados",
     "detail": "Equipos recordados por el auricular, con el activo primero."
   },
   {
+    "icon": "pencil",
     "title": "Renombrar y detalles",
     "detail": "Cambiar el nombre del auricular y ver sus datos: versiones, número de serie y dirección."
   },
   {
+    "icon": "terminal",
     "title": "Diagnóstico",
     "detail": "La respuesta de cada comando del auricular y su tiempo."
   }

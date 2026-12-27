@@ -2,6 +2,7 @@ import Foundation
 
 /// Una función de la aplicación que se describe en Ayuda.
 struct HelpFeature: Decodable {
+    let icon: String
     let title: String
     let detail: String
 }

@@ -63,7 +63,8 @@ struct HelpView: View {
                     if index > 0 {
                         Divider().overlay(Theme.border)
                     }
-                    featureRow(feature)
+                    PageIconRow(
+                        icon: feature.icon, title: feature.title, detail: feature.detail)
                 }
             }
         }
@@ -87,23 +88,6 @@ struct HelpView: View {
                 .font(.pageSubtitle)
                 .foregroundStyle(Theme.textSecondary)
         }
-    }
-
-    /// Fila de la lista de funciones: nombre y explicación.
-    private func featureRow(_ feature: HelpFeature) -> some View {
-        VStack(alignment: .leading, spacing: Layout.featureRowSpacing) {
-            Text(feature.title)
-                .font(.actionTitle)
-                .foregroundStyle(Theme.textPrimary)
-
-            Text(feature.detail)
-                .font(.rowDetail)
-                .foregroundStyle(Theme.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, Layout.featureRowHPadding)
-        .padding(.vertical, Layout.featureRowVPadding)
     }
 
     /// Ficha del modelo conectado con su ilustración.
