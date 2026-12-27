@@ -51,6 +51,8 @@ struct ContentView: View {
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .background(Theme.surfaceContent)
                     }
+                case .help:
+                    HelpView(profile: device.profile, name: device.name ?? "")
                 case .diagnostics:
                     TransportTestView(client: session.client)
                 default:

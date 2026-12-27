@@ -4,6 +4,12 @@ import SwiftUI
 extension Font {
     /// Etiqueta de sección: mayúsculas, 11 pt, seminegrita.
     static let sectionLabel = Font.system(size: 11, weight: .semibold)
+    /// Título de una página: Ayuda, Legal, Versión (24 pt, seminegrita).
+    static let pageTitle = Font.system(size: 24, weight: .semibold)
+    /// Entradilla de una página (14 pt).
+    static let pageSubtitle = Font.system(size: 14)
+    /// Título de la tarjeta de producto en Ayuda (20 pt, seminegrita).
+    static let helpCardTitle = Font.system(size: 20, weight: .semibold)
     /// Título de producto.
     static let productTitle = Font.system(size: 16, weight: .semibold)
     /// Título de fila.

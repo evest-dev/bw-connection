@@ -55,6 +55,31 @@ enum Layout {
     static let pickerRowGap: CGFloat = 8
     static let pickerMessageGap: CGFloat = 10
 
+    // Páginas de Ayuda, Legal y Versión
+    static let pageHPadding: CGFloat = 96
+    static let pageVPadding: CGFloat = 32
+    static let pageSpacing: CGFloat = 24
+    static let pageGroupSpacing: CGFloat = 10
+    static let pageGroupTop: CGFloat = 4
+    static let pageRowHPadding: CGFloat = 16
+    static let pageRowVPadding: CGFloat = 14
+    static let pageRowSpacing: CGFloat = 12
+    static let pageRowRadius: CGFloat = 12
+    static let pageRowIconSize: CGFloat = 13
+
+    // Ayuda
+    static let helpCardHeight: CGFloat = 187
+    static let helpCardLeading: CGFloat = 40
+    static let helpCardTextSpacing: CGFloat = 8
+    static let helpIllustrationHeight: CGFloat = 175
+    static let helpIllustrationTrailing: CGFloat = 64
+    static let helpIllustrationOffset: CGFloat = -8
+    static let supportRowVPadding: CGFloat = 11
+    static let supportIconSize: CGFloat = 14
+    static let supportIconBox: CGFloat = 34
+    static let supportIconRadius: CGFloat = 8
+    static let supportExternalSize: CGFloat = 15
+
     // Audio del Mac
     static let audioPickerHPadding: CGFloat = 16
     static let audioPickerVPadding: CGFloat = 12
